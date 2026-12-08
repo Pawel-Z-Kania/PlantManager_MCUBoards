@@ -13,9 +13,12 @@
 #define DEBUG_LOG 1
 
 // Odstęp między kolejnymi transmisjami czujnika
-#define SENSOR_TX_INTERVAL_MS 30000UL
 #define SENSOR_SAMPLE_INTERVAL_MIN_SEC 1UL
 #define SENSOR_SAMPLE_INTERVAL_MAX_SEC 3600UL
+#define SENSOR_TX_INTERVAL_SEC 30UL
+static_assert(SENSOR_TX_INTERVAL_SEC >= SENSOR_SAMPLE_INTERVAL_MIN_SEC &&
+              SENSOR_TX_INTERVAL_SEC <= SENSOR_SAMPLE_INTERVAL_MAX_SEC,
+              "SENSOR_TX_INTERVAL_SEC poza dozwolonym zakresem");
 #define SENSOR_CONFIG_STORAGE_MAGIC 0x504D5343UL
 
 // Ponizej tego napiecia pomijamy nadawanie - zbyt slabe zasilanie powoduje zawieszki/glicze zamiast czystego resetu

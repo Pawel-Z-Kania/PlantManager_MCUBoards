@@ -18,7 +18,7 @@ struct __attribute__((packed)) StoredSensorConfig {
 };
 
 static uint32_t activeConfigVersion = 0;
-static uint16_t activeIntervalSeconds = SENSOR_TX_INTERVAL_MS / 1000UL;
+static uint16_t activeIntervalSeconds = SENSOR_TX_INTERVAL_SEC;
 
 // Adres kanału do nRF24
 const byte address[6] = NRF_ADDRESS;
@@ -156,7 +156,7 @@ void transmitSensorData(const plantData& dataObject)
     }
 }
 
-unsigned long getSensorTxIntervalMs()
+uint16_t getSensorTxIntervalSec()
 {
-    return static_cast<unsigned long>(activeIntervalSeconds) * 1000UL;
+    return activeIntervalSeconds;
 }

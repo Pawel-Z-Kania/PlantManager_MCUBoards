@@ -22,7 +22,7 @@ void setup()
   Serial.println(dataObject.id);
   // Ujawnia od razu, czy wczytany/domyslny interwal jest sensowny (diagnoza "nadawania w petli")
   Serial.print(F("[Boot] Interwal wysylania: "));
-  Serial.print(getSensorTxIntervalMs() / 1000UL);
+  Serial.print(getSensorTxIntervalSec());
   Serial.println(F("s"));
 #endif
 }
@@ -33,10 +33,10 @@ void loop()
   // Włącz zasilanie czujnika
   digitalWrite(PIN_MOISTURE_POWER, HIGH);
   delay(100); // Daj czas na stabilizację (100ms)
-  
+
   // Wykonaj pomiar
   dataObject.moisture = analogRead(PIN_MOISTURE_SENSOR);
-  
+
   // Wyłącz zasilanie czujnika
   digitalWrite(PIN_MOISTURE_POWER, LOW);
 
@@ -56,5 +56,6 @@ void loop()
     transmitSensorData(dataObject);
   }
 
-  lowPowerSleepMs(getSensorTxIntervalMs());
+  lowPowerSleepSec(getSensorTxIntervalSec());
 }
+ 
